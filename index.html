@@ -1,0 +1,675 @@
+x<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Reasons I Love You 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #713b60;
+    background: linear-gradient(135deg, #ffe1ed, #f7e8ff, #dff5ff);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp 7s linear forwards;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+    }
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 24px, 850px);
+    margin: auto;
+    padding: 24px 0 40px;
+}
+
+.top {
+    text-align: center;
+    padding: 12px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: #ffffffa8;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    color: #d35491;
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 16px 0 8px;
+}
+
+.subtitle {
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 0 auto 20px;
+    max-width: 520px;
+}
+
+.mascot {
+    font-size: 48px;
+    animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.page-label {
+    text-align: center;
+    font-size: 14px;
+    margin: 20px 0 10px;
+}
+
+.progress {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 15px 0 25px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border: none;
+    border-radius: 50%;
+    background: #e8b8d5;
+    padding: 0;
+    transition: 0.25s;
+}
+
+.dot.active {
+    width: 30px;
+    border-radius: 12px;
+    background: #db67a1;
+}
+
+.page-title {
+    text-align: center;
+    color: #b74784;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.instruction {
+    text-align: center;
+    font-size: 14px;
+    margin: 0 0 22px;
+}
+
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.reason {
+    min-height: 116px;
+    border: 1px solid #ffffff;
+    border-radius: 19px;
+    padding: 15px 12px;
+    background: #ffffffb8;
+    color: #713b60;
+    box-shadow: 0 5px 16px #d78ab51c;
+    transition: transform 0.25s, background 0.25s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.reason:hover {
+    transform: translateY(-3px);
+}
+
+.reason:active {
+    transform: scale(0.97);
+}
+
+.reason.opened {
+    background: #fff0f7;
+    border-color: #f3b1d2;
+}
+
+.reason-number {
+    color: #d15b99;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.reason-icon {
+    font-size: 24px;
+}
+
+.reason-text {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.reason:not(.opened) .reason-text {
+    font-size: 13px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 28px 0 18px;
+}
+
+.btn {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.primary {
+    background: #d85e9c;
+    color: white;
+    box-shadow: 0 5px 12px #d85e9c33;
+}
+
+.secondary {
+    background: #ffffffc9;
+    color: #a8447a;
+    border: 1px solid #f0c1db;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.counter {
+    text-align: center;
+    font-size: 13px;
+    margin: 14px 0;
+}
+
+.love-note {
+    text-align: center;
+    background: #ffffff9c;
+    border: 1px solid white;
+    border-radius: 22px;
+    padding: 20px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.love-note h3 {
+    color: #d35491;
+    margin-top: 0;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+#surprise {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #6e385a99;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.surprise-card {
+    background: #fff4fa;
+    border-radius: 28px;
+    padding: 30px 22px;
+    max-width: 430px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 40px #0002;
+    animation: pop 0.3s ease-out;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.surprise-card h2 {
+    color: #d35491;
+}
+
+.surprise-message {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+@media (max-width: 420px) {
+    .container {
+        width: calc(100% - 20px);
+    }
+
+    .reasons {
+        gap: 9px;
+    }
+
+    .reason {
+        padding: 12px 8px;
+        min-height: 125px;
+    }
+
+    .reason-text {
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 12px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<main class="container">
+
+    <header class="top">
+        <div class="badge">A LITTLE WEBSITE MADE WITH LOVE 💌</div>
+        <h1>100 Reasons I Love You</h1>
+        <p class="subtitle">
+            For my favourite girl, my sweetest Honeypie.
+            A hundred little reasons, one very special you. 💗
+        </p>
+        <div class="mascot">🩵 🧸 🌷</div>
+    </header>
+
+    <div class="progress" id="progress"></div>
+
+    <p class="page-label" id="pageLabel">PAGE 1 OF 5</p>
+    <h2 class="page-title" id="pageTitle">The Little Things 🌷</h2>
+    <p class="instruction">
+        Tap each little card to discover a reason! 💕
+    </p>
+
+    <section class="reasons" id="reasons"></section>
+
+    <p class="counter" id="counter">0 of 20 reasons discovered 💗</p>
+
+    <div class="controls">
+        <button class="btn secondary" id="prevBtn" onclick="changePage(-1)">
+            ← Previous
+        </button>
+
+        <button class="btn primary" onclick="showSurprise()">
+            🎁 Open a Surprise
+        </button>
+
+        <button class="btn secondary" id="nextBtn" onclick="changePage(1)">
+            Next Page →
+        </button>
+    </div>
+
+    <section class="love-note">
+        <h3>A tiny reminder for you 💌</h3>
+        <p>
+            You don't have to do anything extraordinary to be special to me.
+            Just being yourself is already one of my favourite things
+            in this whole world. I hope these little reasons make you smile
+            the way you make me smile. You are the person who loved me in 
+            ways I never thought I could be loved 🌷
+        </p>
+        <p><strong>Made with all my loveeee, just for youu myy babbyyyy. 💗</strong></p>
+    </section>
+
+    <footer class="footer">
+        Yours truly, your favourite person, yourr babbyyy 🩵
+        <br><br>
+        Forever my Honeypie 🌷
+    </footer>
+
+</main>
+
+<div id="surprise" onclick="closeOutside(event)">
+    <div class="surprise-card">
+        <div style="font-size:55px">💌🌷💗</div>
+        <h2>A little secret, Honeypie...</h2>
+        <p class="surprise-message" id="surpriseMessage">
+            If I could choose my favourite person in every lifetime,
+            I'd still look for you. 💗
+        </p>
+        <button class="btn primary" onclick="anotherSurprise()">
+            One more secret 🥹
+        </button>
+        <button class="btn secondary" onclick="closeSurprise()">
+            Close with love 💕
+        </button>
+    </div>
+</div>
+
+<script>
+const pages = [
+{
+    title: "The Little Things 🌷",
+    reasons: [
+        "Your smile",
+        "The way your eyes light up",
+        "Your cute laugh",
+        "The sound of your voice",
+        "The way you sound in the morning(my personal favouriteee)",
+        "The way you say my babbyyy",
+        "Your silly little habits",
+        "Your natural charm",
+        "Your lovelyyyy personality",
+        "The way you make me smileeee",
+        "Your cute reactions",
+        "The way you get excited",
+        "Your sense of humour",
+        "The little faces you make",
+        "Your random thoughts",
+        "The way you tell stories",
+        "Your sleepy voice likee just makes me fall even harder for you",
+        "Your cutee energy",
+        "Your unique but cutsieee way of talking",
+        "Simply being you and minee"
+    ]
+},
+{
+    title: "Your Beautiful Heart 💗",
+    reasons: [
+        "Your hearttt ",
+        "Your caring nature",
+        "Your beautiful heart",
+        "The way you make me smile",
+        "Your honesty with me",
+        "Your thoughtful little gestures",
+        "The effort you put into things",
+        "Your anger",
+        "Your understanding",
+        "The way you care about meee",
+        "Your gentle side",
+        "Your emotional honesty",
+        "Your compassion",
+        "The way you try your best",
+        "Your willingness to learn",
+        "Your forgiving heart",
+        "The way you show affection",
+        "Your sincerity",
+        "Your inner strength",
+        "The goodness you carry inside"
+    ]
+},
+{
+    title: "Us Together 🧸",
+    reasons: [
+        "Our conversations",
+        "Our inside jokes",
+        "The memories we make",
+        "The way we can be silly together",
+        "Our little moments",
+        "The way we share things",
+        "Our late night talks even if its studies i am glad its youu",
+        "The things only we understand hehehe",
+        "The excitement of hearing from you",
+        "Our cute nicknames honeypie and hersheysss",
+        "The way we make each other laugh",
+        "Our random discussions",
+        "The little things you remember",
+        "Our shared dreams",
+        "The comfortability i feelll of talking to you",
+        "The moments we miss each other",
+        "The way we make ordinary days special",
+        "Our funny misunderstandings",
+        "The new new things we learn about each other",
+        "The lovee we are growing for each other everydayy"
+    ]
+},
+{
+    title: "All the Ways You Inspire Me 🌸",
+    reasons: [
+        "You inspire me to be kinder",
+        "You remind me to appreciate little things",
+        "You make me want to grow",
+        "You encourage me to keep trying",
+        "You remind me to express my feelings",
+        "You make me appreciate connection",
+        "You inspire me to be thoughtful",
+        "You help me see new perspectives",
+        "You make mee feel that my efforts are not uselesss",
+        "You made me a reason to look forward in lifee my lovee",
+        "You inspire me to make memories",
+        "You remind me to celebrate ourr small wins",
+        "You make me want to be dependable",
+        "You encourage me to dream bigg in lifee",
+        "You teach me about your world",
+        "You remind me that I am worthy of love too",
+        "You havee made me a better person",
+        "You are the person who make me believe in loveeee",
+        "You encourage me to keep learning",
+        "You inspire me just by being yourself"
+    ]
+},
+{
+    title: "A Hundred Reasons, One You 💞",
+    reasons: [
+        "You are my favourite person to talkkkk tooo babbyy",
+        "You make ordinary moments memorable",
+        "Your happiness matters to me",
+        "I love knowingggg new things about you",
+        "I love hearing about your day",
+        "I love celebrating your little victories",
+        "I love being the person you can talk to",
+        "I love to make you laugh",
+        "I love finding ways to make you smile",
+        "I love the trust we build",
+        "I love learning how to understand you",
+        "I love sharing my world with you",
+        "I love listening to your dreams",
+        "I love to be there for you ",
+        "I love the little surprises between us",
+        "I love the memories we look back on",
+        "I love how much there is to learn about you",
+        "I love having someone like youuu in my life",
+        "I love that no one else is like you",
+        "And after all 100 reasons, I still choose you 💗"
+    ]
+}
+];
+
+let currentPage = 0;
+let discovered = new Set();
+
+const reasonsContainer = document.getElementById("reasons");
+const progressContainer = document.getElementById("progress");
+
+function renderPage() {
+    const page = pages[currentPage];
+
+    document.getElementById("pageTitle").textContent = page.title;
+    document.getElementById("pageLabel").textContent =
+        `PAGE ${currentPage + 1} OF 5`;
+
+    reasonsContainer.innerHTML = "";
+
+    page.reasons.forEach((reason, index) => {
+        const number = currentPage * 20 + index + 1;
+        const card = document.createElement("button");
+
+        card.className = "reason";
+        card.type = "button";
+
+        if (discovered.has(number)) {
+            card.classList.add("opened");
+        }
+
+        card.innerHTML = `
+            <span class="reason-number">REASON ${number}</span>
+            <span class="reason-icon">
+                ${discovered.has(number) ? "💗" : "💌"}
+            </span>
+            <span class="reason-text">
+                ${discovered.has(number)
+                    ? reason
+                    : "Tap to open your little love note"}
+            </span>
+        `;
+
+        card.addEventListener("click", () => {
+            discovered.add(number);
+            renderPage();
+            document.getElementById("counter").textContent =
+                `${page.reasons.filter((r, i) =>
+                    discovered.has(currentPage * 20 + i + 1)
+                ).length} of 20 reasons discovered 💗`;
+        });
+
+        reasonsContainer.appendChild(card);
+    });
+
+    progressContainer.innerHTML = "";
+
+    pages.forEach((p, index) => {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (index === currentPage ? " active" : "");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Go to page ${index + 1}`);
+        dot.onclick = () => {
+            currentPage = index;
+            renderPage();
+        };
+        progressContainer.appendChild(dot);
+    });
+
+    document.getElementById("prevBtn").disabled = currentPage === 0;
+
+    document.getElementById("nextBtn").textContent =
+        currentPage === 4 ? "Start Again ↺" : "Next Page →";
+
+    document.getElementById("counter").textContent =
+        `${page.reasons.filter((r, i) =>
+            discovered.has(currentPage * 20 + i + 1)
+        ).length} of 20 reasons discovered 💗`;
+}
+
+function changePage(direction) {
+    currentPage += direction;
+
+    if (currentPage < 0) currentPage = 0;
+    if (currentPage >= pages.length) currentPage = 0;
+
+    renderPage();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const surprises = [
+    "Honeypie, out of all the people in this world, I'm so happy our paths crossed. You make my days more meaningful just by being part of them. 💗",
+    "If I could pull you out of the screen I would , If I could hold you and keep close to me I would myy loveee . 🧸",
+    "You deserve allll the tulipsss in the world, because you make everyone around you feel speciallll . 🌷",
+    "My favourite notification? is always going to be yours 💌",
+    "You became the reason i became truly happy after soooo longg babbyyyy 🩵",
+    "I loveeee youu more than anything , anyone , and I will keep loving you myy babbyyy 💞"
+];
+
+let surpriseIndex = 0;
+
+function showSurprise() {
+    surpriseIndex = Math.floor(Math.random() * surprises.length);
+    document.getElementById("surpriseMessage").textContent =
+        surprises[surpriseIndex];
+    document.getElementById("surprise").style.display = "flex";
+}
+
+function anotherSurprise() {
+    surpriseIndex = (surpriseIndex + 1) % surprises.length;
+    document.getElementById("surpriseMessage").textContent =
+        surprises[surpriseIndex];
+}
+
+function closeSurprise() {
+    document.getElementById("surprise").style.display = "none";
+}
+
+function closeOutside(event) {
+    if (event.target.id === "surprise") {
+        closeSurprise();
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("span");
+    heart.className = "heart";
+
+    const symbols = ["💗", "💕", "💖", "🌷", "🩵"];
+    heart.textContent = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 16) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9500);
+}
+
+setInterval(createHeart, 650);
+
+renderPage();
+</script>
+
+</body>
+</html>
